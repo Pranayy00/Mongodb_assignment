@@ -1,1 +1,222 @@
-user1
+user1use Library2_Db
+switched to db Library2_Db
+db["books"].find()
+
+db.books.insertMany([{
+  title:"Love Story",
+  author:"Ritesh Chaubey",
+  genre:"Romance",
+  publish_year:"2025",
+  available_Copies:0
+},{
+  title:"Harry Potter",
+  author:"J.K Rowling",
+  genre:"Fantasy",
+  publish_year:"2026",
+  available_copies:4
+},{
+  title:"One Million",
+  author:"Steve Roger",
+  genre:"Emotional",
+  publish_year:"2015",
+  available_copies:2
+},{
+  title:"Hail Marry",
+  author:"darry faz",
+  genre:"Sci-Fi",
+  publish_year:"2012",
+  available_copies:0
+},
+{
+  title:"Shiva",
+  author:"Lakshya Shetty",
+  genre:"Mythalogy",
+  publish_year:"2026",
+  available_copies:4
+}
+                    ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a1d08ffe73e446192f3b66f'),
+    '1': ObjectId('6a1d08ffe73e446192f3b670'),
+    '2': ObjectId('6a1d08ffe73e446192f3b671'),
+    '3': ObjectId('6a1d08ffe73e446192f3b672'),
+    '4': ObjectId('6a1d08ffe73e446192f3b673')
+  }
+}
+db.books.find()
+{
+  _id: ObjectId('6a1d08ffe73e446192f3b66f'),
+  title: 'Love Story',
+  author: 'Ritesh Chaubey',
+  genre: 'Romance',
+  publish_year: '2025',
+  available_Copies: 0
+}
+{
+  _id: ObjectId('6a1d08ffe73e446192f3b670'),
+  title: 'Harry Potter',
+  author: 'J.K Rowling',
+  genre: 'Fantasy',
+  publish_year: '2026',
+  available_copies: 4
+}
+{
+  _id: ObjectId('6a1d08ffe73e446192f3b671'),
+  title: 'One Million',
+  author: 'Steve Roger',
+  genre: 'Emotional',
+  publish_year: '2015',
+  available_copies: 2
+}
+{
+  _id: ObjectId('6a1d08ffe73e446192f3b672'),
+  title: 'Hail Marry',
+  author: 'darry faz',
+  genre: 'Sci-Fi',
+  publish_year: '2012',
+  available_copies: 0
+}
+{
+  _id: ObjectId('6a1d08ffe73e446192f3b673'),
+  title: 'Shiva',
+  author: 'Lakshya Shetty',
+  genre: 'Mythalogy',
+  publish_year: '2026',
+  available_copies: 4
+}
+
+db.books.find({publish_year:'2015'})
+{
+  _id: ObjectId('6a1d08ffe73e446192f3b671'),
+  title: 'One Million',
+  author: 'Steve Roger',
+  genre: 'Emotional',
+  publish_year: '2015',
+  available_copies: 2
+}
+
+db.books.findOne({author:'J.K Rowling'})
+{
+  _id: ObjectId('6a1d08ffe73e446192f3b670'),
+  title: 'Harry Potter',
+  author: 'J.K Rowling',
+  genre: 'Fantasy',
+  publish_year: '2026',
+  available_copies: 4
+}
+db.books.updateMany({available_copies:4},{$inc:{available_copies:1}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 2,
+  modifiedCount: 2,
+  upsertedCount: 0
+}
+db.books.updateMany({available_copies:{$gt:0}},{$inc:{available_copies:-1}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 3,
+  modifiedCount: 3,
+  upsertedCount: 0
+}
+db.books.deleteOne({_id:'6a1d08ffe73e446192f3b671'})
+{
+  acknowledged: true,
+  deletedCount: 0
+}
+db.books.find()
+{
+  _id: ObjectId('6a1d08ffe73e446192f3b66f'),
+  title: 'Love Story',
+  author: 'Ritesh Chaubey',
+  genre: 'Romance',
+  publish_year: '2025',
+  available_Copies: 0
+}
+{
+  _id: ObjectId('6a1d08ffe73e446192f3b670'),
+  title: 'Harry Potter',
+  author: 'J.K Rowling',
+  genre: 'Fantasy',
+  publish_year: '2026',
+  available_copies: 4
+}
+{
+  _id: ObjectId('6a1d08ffe73e446192f3b671'),
+  title: 'One Million',
+  author: 'Steve Roger',
+  genre: 'Emotional',
+  publish_year: '2015',
+  available_copies: 1
+}
+{
+  _id: ObjectId('6a1d08ffe73e446192f3b672'),
+  title: 'Hail Marry',
+  author: 'darry faz',
+  genre: 'Sci-Fi',
+  publish_year: '2012',
+  available_copies: 0
+}
+{
+  _id: ObjectId('6a1d08ffe73e446192f3b673'),
+  title: 'Shiva',
+  author: 'Lakshya Shetty',
+  genre: 'Mythalogy',
+  publish_year: '2026',
+  available_copies: 4
+}
+db.books.deleteOne({id:'6a1d08ffe73e446192f3b671'})
+{
+  acknowledged: true,
+  deletedCount: 0
+}
+db.books.find()
+{
+  _id: ObjectId('6a1d08ffe73e446192f3b66f'),
+  title: 'Love Story',
+  author: 'Ritesh Chaubey',
+  genre: 'Romance',
+  publish_year: '2025',
+  available_Copies: 0
+}
+{
+  _id: ObjectId('6a1d08ffe73e446192f3b670'),
+  title: 'Harry Potter',
+  author: 'J.K Rowling',
+  genre: 'Fantasy',
+  publish_year: '2026',
+  available_copies: 4
+}
+{
+  _id: ObjectId('6a1d08ffe73e446192f3b671'),
+  title: 'One Million',
+  author: 'Steve Roger',
+  genre: 'Emotional',
+  publish_year: '2015',
+  available_copies: 1
+}
+{
+  _id: ObjectId('6a1d08ffe73e446192f3b672'),
+  title: 'Hail Marry',
+  author: 'darry faz',
+  genre: 'Sci-Fi',
+  publish_year: '2012',
+  available_copies: 0
+}
+{
+  _id: ObjectId('6a1d08ffe73e446192f3b673'),
+  title: 'Shiva',
+  author: 'Lakshya Shetty',
+  genre: 'Mythalogy',
+  publish_year: '2026',
+  available_copies: 4
+}
+db.books.deleteOne({_id: ObjectId('6a1d08ffe73e446192f3b672')})
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.books.deleteMany({available_copies:0})
